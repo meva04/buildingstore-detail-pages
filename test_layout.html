@@ -146,6 +146,7 @@
                             <li><a href="test_layout.html?page=tekla-carbon" data-page="tekla-carbon">테클라 스트럭쳐 카본</a></li>
                             <li><a href="test_layout.html?page=tekla-graphite" data-page="tekla-graphite">테클라 스트럭쳐 그라파이트</a></li>
                             <li><a href="test_layout.html?page=tekla-diamond" data-page="tekla-diamond">테클라 스트럭쳐 다이아몬드</a></li>
+                            <li><a href="test_layout.html?page=tekla-training" data-page="tekla-training">테클라 스트럭쳐 교육 프로그램</a></li>
                         </ul>
                     </li>
                     <li class="menu-item">
@@ -956,7 +957,8 @@
     // css: their shared stylesheet; promo: false = no SketchUp promotion banner above them
     'tekla-carbon':   { dir: TEKLA + 'Carbon/',   name: 'Tekla Structures Carbon',   thumb: '테클라/썸네일/carbon_thumb.jpg',   css: TEKLA + 'common/tekla.css', promo: false },
     'tekla-graphite': { dir: TEKLA + 'Graphite/', name: 'Tekla Structures Graphite', thumb: '테클라/썸네일/graphite_thumb.jpg', css: TEKLA + 'common/tekla.css', promo: false },
-    'tekla-diamond':  { dir: TEKLA + 'Diamond/',  name: 'Tekla Structures Diamond',  thumb: '테클라/썸네일/diamond_thumb.jpg',  css: TEKLA + 'common/tekla.css', promo: false }
+    'tekla-diamond':  { dir: TEKLA + 'Diamond/',  name: 'Tekla Structures Diamond',  thumb: '테클라/썸네일/diamond_thumb.jpg',  css: TEKLA + 'common/tekla.css', promo: false },
+    'tekla-training': { dir: TEKLA + 'Training program/', name: 'Tekla Structures 교육 프로그램', thumb: '테클라/썸네일/Training-program_thumb.jpg', css: TEKLA + 'common/tekla.css', promo: false }
   };
   var m = /[?&]page=([\w-]+)/.exec(location.search), key = m && PAGES[m[1]] ? m[1] : 'pro', page = PAGES[key];
   if (page.promo === false) {

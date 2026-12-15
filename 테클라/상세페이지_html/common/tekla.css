@@ -48,6 +48,8 @@
     --gap56: clamp(36px, 36px + 20 * (var(--tk-w) - 360px) / 560, 56px);
     --gap32: clamp(20px, 20px + 12 * (var(--tk-w) - 360px) / 560, 32px);
     --gap26: clamp(16px, 16px + 10 * (var(--tk-w) - 360px) / 560, 26px);
+    --h32: clamp(22px, 22px + 10 * (var(--tk-w) - 360px) / 560, 32px);
+    --px46: clamp(16px, 16px + 30 * (var(--tk-w) - 360px) / 560, 46px);
     --card-py: clamp(40px, 40px + 40 * (var(--tk-w) - 360px) / 560, 80px);
     --item-p: clamp(24px, 24px + 16 * (var(--tk-w) - 360px) / 560, 40px);
     --tab-p: clamp(14px, 14px + 18 * (var(--tk-w) - 360px) / 560, 32px);
@@ -308,6 +310,72 @@
   .tekla_detail_container .closing .lockup .en { font-size: min(61.306px, (var(--tk-w) - 2 * var(--px30)) * 0.0713); letter-spacing: -0.05em; color: var(--primary); padding-bottom: 4px; line-height: normal; }
   .tekla_detail_container .closing .sub { font-size: var(--fs18); font-weight: 500; line-height: 1.3; color: var(--gray-60); }
 
+  /* ---------- Training program page (교육 프로그램) ---------- */
+  /* Curriculum: course table on a pale card */
+  .tekla_detail_container .curriculum {
+    background: var(--primary-pale);
+    padding: var(--pad-y) var(--px64) var(--px80);  /* bottom 80 (Figma) */
+    display: flex; flex-direction: column; gap: var(--gap64);
+  }
+  .tekla_detail_container .curriculum .head { display: flex; flex-direction: column; gap: var(--gap26); padding: 0 10px; }
+  .tekla_detail_container .curriculum .head p { font-size: var(--h4); font-weight: 500; line-height: normal; color: #000; }
+  .tekla_detail_container .course-card {
+    background: var(--base-page);
+    border-radius: var(--radius);
+    padding: var(--gap32);
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .tekla_detail_container .course-card .title { display: flex; flex-direction: column; gap: 4px; line-height: 1.3; }
+  .tekla_detail_container .course-card .title h3 { font-size: var(--h32); font-weight: 700; color: var(--primary); }
+  .tekla_detail_container .course-card .title p { font-size: var(--fs18); font-weight: 600; }
+  .tekla_detail_container .courses { display: flex; flex-direction: column; gap: 14px; list-style: none; }
+  .tekla_detail_container .courses .thead,
+  .tekla_detail_container .course,
+  .tekla_detail_container .course .days li { display: flex; gap: 16px; align-items: flex-start; }
+  .tekla_detail_container .courses .thead,
+  .tekla_detail_container .course { border-top: 1px solid var(--content); }
+  .tekla_detail_container .courses .thead { padding: 9px 0 3px; font-size: var(--fs24); font-weight: 700; line-height: 1.3; color: var(--primary); }
+  .tekla_detail_container .course .name { flex: none; width: var(--course-w); padding: 8px 0 16px; font-size: var(--h6); font-weight: 700; line-height: normal; color: var(--primary); }
+  .tekla_detail_container .courses .thead > :first-child { flex: none; width: var(--course-w); }
+  .tekla_detail_container .courses { --course-w: clamp(120px, 120px + 40 * (var(--tk-w) - 765px) / 155, 160px); }  /* 160px at 920 → 120px at the mobile switch */
+  .tekla_detail_container .course .days { flex: 1; min-width: 0; list-style: none; font-size: var(--h6); font-weight: 600; line-height: 1.3; }
+  .tekla_detail_container .course .days li { padding: 8px 0; }
+  .tekla_detail_container .courses .day { flex: none; width: 3.8em; text-align: center; }  /* 76px at 20px */
+  .tekla_detail_container .courses .thead .day { width: calc(var(--h6) * 3.8); }  /* same column as the 20px rows below */
+  .tekla_detail_container .course .days p { flex: 1; min-width: 0; }
+  /* each " / "-separated item stays whole: lines wrap only between items (an item longer than the line still wraps) */
+  .tekla_detail_container .course .days p > span { display: inline-block; }
+
+  /* Enrollment guide: white→blue gradient panel with three pale cards */
+  .tekla_detail_container .guide {
+    background: linear-gradient(180deg, rgba(89,155,199,0) 0%, rgba(89,155,199,.1) 100%), #fff;
+    border-radius: var(--radius-lg);
+    padding: var(--gap64) var(--px46) var(--px80);  /* bottom 80 (Figma) */
+    display: flex; flex-direction: column; gap: clamp(24px, 24px + 16 * (var(--tk-w) - 360px) / 560, 40px);
+  }
+  .tekla_detail_container .guide-cards { display: flex; flex-direction: column; gap: 16px; }
+  .tekla_detail_container .guide-card {
+    background: var(--primary-pale);
+    border-radius: var(--radius);
+    padding: var(--item-p);
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .tekla_detail_container .guide-card h3 { font-size: var(--h32); font-weight: 700; line-height: 1.125; color: var(--primary); }
+  .tekla_detail_container .guide-card .text { font-size: var(--h5); font-weight: 500; line-height: 1.3; }
+  .tekla_detail_container .guide-card .text p + p { margin-top: 10px; }
+  .tekla_detail_container .info { display: flex; flex-direction: column; gap: 12px; font-size: var(--h5); line-height: 1.4545; }  /* 32px at 22px */
+  .tekla_detail_container .info.is-tight { gap: 8px; }
+  .tekla_detail_container .info > div { display: flex; gap: 24px; align-items: flex-start; }
+  .tekla_detail_container .info dt { flex: none; width: 5.4em; font-weight: 700; }  /* 118px at 22px */
+  .tekla_detail_container .info dd { flex: 1; min-width: 0; font-weight: 500; font-feature-settings: "ss05" 1; }
+  .tekla_detail_container .info .addr { font-weight: 400; }
+  .tekla_detail_container .info .arrow { color: #005293; }
+  .tekla_detail_container .info .note { margin-left: 5px; font-size: var(--fs18); color: rgba(0,0,0,.55); white-space: nowrap; }
+  .tekla_detail_container .info .note small { font-size: 0.645em; }  /* 11.61px at 18px */
+
+  /* Closing with the wordmark only */
+  .tekla_detail_container .closing.is-logo { aspect-ratio: 920 / 604; justify-content: center; }
+
   /* ---------- Tablet & mobile layout adjustments ---------- */
   @container tekla (max-width: 764px) {
     .tekla_detail_container > * { --layout: mobile; }
@@ -358,6 +426,15 @@
     .tekla_detail_container .spec thead th:first-child { font-size: 17px; }
     .tekla_detail_container .spec tbody td { font-size: 14px; }
     .tekla_detail_container .spec tbody td br { display: none; }
+    /* Training program: course name above its days; info rows stack on very narrow widths */
+    .tekla_detail_container .courses .thead { display: none; }
+    .tekla_detail_container .course { flex-direction: column; gap: 0; }
+    .tekla_detail_container .course .name { width: auto; padding: 12px 0 4px; }
+    .tekla_detail_container .course .days { width: 100%; }
+    .tekla_detail_container .course .days li { gap: 12px; }
+    .tekla_detail_container .courses .day { width: auto; text-align: left; }
+    .tekla_detail_container .info > div { gap: 12px; }
+    .tekla_detail_container .info dt { width: 4.6em; }
   }
 
   /* Fallback for browsers without container queries (pre-2023): same mobile rules on the
@@ -410,5 +487,14 @@
     .tekla_detail_container .spec thead th:first-child { font-size: 17px; }
     .tekla_detail_container .spec tbody td { font-size: 14px; }
     .tekla_detail_container .spec tbody td br { display: none; }
+    /* Training program: course name above its days; info rows stack on very narrow widths */
+    .tekla_detail_container .courses .thead { display: none; }
+    .tekla_detail_container .course { flex-direction: column; gap: 0; }
+    .tekla_detail_container .course .name { width: auto; padding: 12px 0 4px; }
+    .tekla_detail_container .course .days { width: 100%; }
+    .tekla_detail_container .course .days li { gap: 12px; }
+    .tekla_detail_container .courses .day { width: auto; text-align: left; }
+    .tekla_detail_container .info > div { gap: 12px; }
+    .tekla_detail_container .info dt { width: 4.6em; }
   }
   }
