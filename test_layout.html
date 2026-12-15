@@ -90,7 +90,7 @@
   .preview-ph { display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #eef0f3; color: #8a8f99; font: 500 15px "Pretendard", sans-serif; }
   .preview-ph-inline { color: #8a8f99; font-size: 16px; }
   .preview-ph { overflow: hidden; }
-  .preview-ph img { display: block; width: 100%; height: auto; }  /* 스케치업/썸네일/pro_thumb.jpg (linked, not copied) */
+  .preview-ph img { display: block; width: 100%; height: auto; }  /* <page>/…_thumb.jpg (linked, not copied) */
 </style>
 </head>
 <body>
@@ -214,8 +214,8 @@
         <div class="default_layout"> 
             <div class="left_content">
                 <div class="img_wrap">
-                   <!-- 미리보기용 상품 대표 이미지 (실제 사이트에서는 스크립트로 채워짐) — 스케치업/썸네일/pro_thumb.jpg -->
-                   <div class="preview-ph"><img src="스케치업/썸네일/pro_thumb.jpg" alt="SketchUp Pro" width="1834" height="1094"></div>
+                   <!-- 미리보기용 상품 대표 이미지 (실제 사이트에서는 스크립트로 채워짐) — 원본은 각 상세페이지 폴더의 …_thumb.jpg (스케치업/썸네일, 테클라/썸네일 폴더에는 사본) -->
+                   <div class="preview-ph"><img src="스케치업/상세페이지_HTML/pro/pro_thumb.jpg" alt="SketchUp Pro" width="1834" height="1094"></div>
                 </div>
                 <div class="tab_wrapper">
                     <a class="active" href="#process">제품 정보</a>
@@ -948,17 +948,17 @@
   // detail pages being built: ?page=<key> loads <dir>index.html (default: pro). Add a product here when its page exists.
   var SKETCHUP = '스케치업/상세페이지_HTML/', TEKLA = '테클라/상세페이지_html/';  // this page sits in 빌딩스토어/, above both
   var PAGES = {
-    'pro':      { dir: SKETCHUP + 'pro/',      name: 'SketchUp Pro',      thumb: '스케치업/썸네일/pro_thumb.jpg' },
-    'pro-scan': { dir: SKETCHUP + 'pro scan/', name: 'SketchUp Pro Scan', thumb: '스케치업/썸네일/proScan_thumb.jpg' },
-    'pro-advanced': { dir: SKETCHUP + 'pro advanced/', name: 'SketchUp Pro Advanced', thumb: '스케치업/썸네일/proAdvanced _thumb.jpg' },
-    'studio':   { dir: SKETCHUP + 'studio/',   name: 'SketchUp Studio',   thumb: '스케치업/썸네일/studio_thumb.jpg' },
-    'pro-civil-contractor': { dir: SKETCHUP + 'pro civil Contractor/', name: 'SketchUp Pro Civil Contractor', thumb: '스케치업/썸네일/proCivilContractor_thumb.jpg' },
+    'pro':      { dir: SKETCHUP + 'pro/',      name: 'SketchUp Pro',      thumb: SKETCHUP + 'pro/pro_thumb.jpg' },
+    'pro-scan': { dir: SKETCHUP + 'pro scan/', name: 'SketchUp Pro Scan', thumb: SKETCHUP + 'pro scan/proScan_thumb.jpg' },
+    'pro-advanced': { dir: SKETCHUP + 'pro advanced/', name: 'SketchUp Pro Advanced', thumb: SKETCHUP + 'pro advanced/proAdvanced _thumb.jpg' },
+    'studio':   { dir: SKETCHUP + 'studio/',   name: 'SketchUp Studio',   thumb: SKETCHUP + 'studio/studio_thumb.jpg' },
+    'pro-civil-contractor': { dir: SKETCHUP + 'pro civil Contractor/', name: 'SketchUp Pro Civil Contractor', thumb: SKETCHUP + 'pro civil Contractor/proCivilContractor_thumb.jpg' },
     // Tekla pages live in 테클라/상세페이지_html (same relative layout locally and on GitHub Pages).
     // css: their shared stylesheet; promo: false = no SketchUp promotion banner above them
-    'tekla-carbon':   { dir: TEKLA + 'Carbon/',   name: 'Tekla Structures Carbon',   thumb: '테클라/썸네일/carbon_thumb.jpg',   css: TEKLA + 'common/tekla.css', promo: false },
-    'tekla-graphite': { dir: TEKLA + 'Graphite/', name: 'Tekla Structures Graphite', thumb: '테클라/썸네일/graphite_thumb.jpg', css: TEKLA + 'common/tekla.css', promo: false },
-    'tekla-diamond':  { dir: TEKLA + 'Diamond/',  name: 'Tekla Structures Diamond',  thumb: '테클라/썸네일/diamond_thumb.jpg',  css: TEKLA + 'common/tekla.css', promo: false },
-    'tekla-training': { dir: TEKLA + 'Training program/', name: 'Tekla Structures 교육 프로그램', thumb: '테클라/썸네일/Training-program_thumb.jpg', css: TEKLA + 'common/tekla.css', promo: false }
+    'tekla-carbon':   { dir: TEKLA + 'Carbon/',   name: 'Tekla Structures Carbon',   thumb: TEKLA + 'Carbon/carbon_thumb.jpg',   css: TEKLA + 'common/tekla.css', promo: false },
+    'tekla-graphite': { dir: TEKLA + 'Graphite/', name: 'Tekla Structures Graphite', thumb: TEKLA + 'Graphite/graphite_thumb.jpg', css: TEKLA + 'common/tekla.css', promo: false },
+    'tekla-diamond':  { dir: TEKLA + 'Diamond/',  name: 'Tekla Structures Diamond',  thumb: TEKLA + 'Diamond/diamond_thumb.jpg',  css: TEKLA + 'common/tekla.css', promo: false },
+    'tekla-training': { dir: TEKLA + 'Training program/', name: 'Tekla Structures 교육 프로그램', thumb: TEKLA + 'Training program/Training-program_thumb.jpg', css: TEKLA + 'common/tekla.css', promo: false }
   };
   var m = /[?&]page=([\w-]+)/.exec(location.search), key = m && PAGES[m[1]] ? m[1] : 'pro', page = PAGES[key];
   if (page.promo === false) {
