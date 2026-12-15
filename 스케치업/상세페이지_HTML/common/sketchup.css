@@ -232,9 +232,9 @@
     background: var(--neutral); display: flex; align-items: center; justify-content: center;
   }
   .sketchup_detail_container .formula-card .ico img { width: 56%; height: auto; }
-  .sketchup_detail_container .formula-card .ico img:is([src$="ico-scan.svg"], [src$="ico-revit.svg"]) { width: 70%; }
+  .sketchup_detail_container .formula-card .ico img:is([src$="ico-scan.svg"], [src$="ico-revit.svg"], [src$="ico-skp-importer.svg"]) { width: 70%; }
   .sketchup_detail_container .formula-card .ico img[src$="ico-vray.svg"] { width: 60%; }
-  .sketchup_detail_container .link-info .ico img:is([src$="ico-scan.svg"], [src$="ico-revit.svg"]) { width: 90%; }
+  .sketchup_detail_container .link-info .ico img:is([src$="ico-scan.svg"], [src$="ico-revit.svg"], [src$="ico-skp-importer.svg"]) { width: 90%; }
   .sketchup_detail_container .link-info .ico img[src$="ico-vray.svg"] { width: 73%; }
   .sketchup_detail_container .formula-card .t { font-size: clamp(18px, 18px + 5 * (var(--sk-w) - 360px) / 476, 23px); color: var(--dark-blue); letter-spacing: -0.04em; line-height: 1.1}
   .sketchup_detail_container .formula-card.is-base { background: rgba(1, 154, 235, 0.3); }  /* the SketchUp Pro base card */
@@ -456,7 +456,7 @@
   }
   /* product cards: more room around the icon inside its box than in the hero cards */
   .sketchup_detail_container .product-main .ico img { width: 56%; height: auto; }
-  .sketchup_detail_container .product-main .ico img:is([src$="ico-scan.svg"], [src$="ico-revit.svg"]) { width: 70%; }
+  .sketchup_detail_container .product-main .ico img:is([src$="ico-scan.svg"], [src$="ico-revit.svg"], [src$="ico-skp-importer.svg"]) { width: 70%; }
   .sketchup_detail_container .product-main .ico img[src$="ico-vray.svg"] { width: 60%; }
   /* Pro Advanced / Studio: the added products as their own row(s) above the shared grid */
   .sketchup_detail_container .products-lists { display: flex; flex-direction: column; gap: 16px; }
