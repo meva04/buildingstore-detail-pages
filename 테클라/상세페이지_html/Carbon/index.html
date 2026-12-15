@@ -271,5 +271,17 @@
   </section>
 
 </div>
+<script>
+/* Preview helper — NOT part of the detail block (only the block above goes on the site).
+   When this page is opened inside 빌딩스토어/test_layout.html, hand the block's HTML
+   and this page's own <style> rules (minus the standalone body rule) to that page;
+   postMessage works from file://, so the preview needs no local server. */
+if (window.parent !== window) {
+  var block = document.querySelector('.tekla_detail_container');
+  var css = [].map.call(document.querySelectorAll('head style'), function (s) { return s.textContent; }).join('\n')
+    .replace(/^\s*body\s*\{[^}]*\}\s*$/gm, '');
+  if (block) window.parent.postMessage({ type: 'detail-block', html: block.outerHTML, css: css }, '*');
+}
+</script>
 </body>
 </html>

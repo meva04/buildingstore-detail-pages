@@ -38,14 +38,15 @@
 
 <!--
   빌딩스토어 상품 페이지(https://store.buildingpoint.co.kr/product?pid=18051700013)를 그대로 복사한 미리보기 페이지.
-  - 원래 tekla_detail_container 자리에 promo/index.html 의 프로모션 배너(#promo-slot)와
-    그 아래 pro/index.html 의 상세 블록(#detail-slot)이 각각 따로 들어간다.
+  - 빌딩스토어/ 최상위에 두고 스케치업·테클라 상세페이지를 함께 본다 (?page=pro, ?page=tekla-carbon …, 헤더 메뉴로 전환).
+  - 원래 tekla_detail_container 자리에 스케치업/상세페이지_HTML/promo/index.html 의 프로모션 배너(#promo-slot)와
+    그 아래 선택한 페이지의 상세 블록(#detail-slot)이 각각 따로 들어간다. 테클라 페이지에는 스케치업 배너를 넣지 않는다.
   - 파일을 더블클릭해서 열면 된다 (서버 필요 없음). 상세페이지를 고친 뒤 새로고침만 하면 반영된다.
   - 헤더/오른쪽 구매 영역/푸터는 복사해 둔 정적인 화면이다 (사이트 스크립트·트래킹은 모두 제거, CSS·이미지는 실제 사이트에서 불러옴).
 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="common/sketchup.css">
-<link rel="stylesheet" href="common/promo.css">
+<link rel="stylesheet" href="스케치업/상세페이지_HTML/common/sketchup.css">
+<link rel="stylesheet" href="스케치업/상세페이지_HTML/common/promo.css">
 <style>
   html { background: #fff; }  /* preview only: white canvas even when the viewer is in dark mode */
   /* preview-only top bar so this page isn't mistaken for the live store.
@@ -80,7 +81,7 @@
   .preview-badge .pv-drop-menu button[aria-selected="true"] { color: #7cc4f5; font-weight: 700; }
   .preview-badge .pv-drop:hover .pv-drop-menu, .preview-badge .pv-drop:focus-within .pv-drop-menu, .preview-badge .pv-drop.is-open .pv-drop-menu {
     opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 0s; }
-  /* preview-only header: everything except the SketchUp menu is switched off */
+  /* preview-only header: everything except the SketchUp and Tekla menus is switched off */
   .sec-header .pv-off { opacity: 0.3; pointer-events: none; cursor: default; }
   .sec-header .submenu a.is-current { color: #0063a3; font-weight: 700; }
   /* SketchUp submenu has 5 items (last one ends ≈ 349px): give the expanded header room below it */
@@ -138,11 +139,13 @@
                             <li><a href="https://store.buildingpoint.co.kr/product?pid=18051600126">Trimble Connect Business Premium</a></li>
                         </ul>
                     </li>
-                    <li class="menu-item">
+                    <li class="menu-item pv-live">
                         <a>Tekla</a>
                         <ul class="submenu">
-                            <li><a href="https://store.buildingpoint.co.kr/product?pid=18051700013">테클라 스트럭쳐 그라파이트</a></li>
-                            <li><a href="https://store.buildingpoint.co.kr/product?pid=18051700014">테클라 스트럭쳐 다이아몬드</a></li>
+                            <!-- 미리보기: 테클라/상세페이지_html 의 각 플랜 페이지를 불러온다 (?page=tekla-…) -->
+                            <li><a href="test_layout.html?page=tekla-carbon" data-page="tekla-carbon">테클라 스트럭쳐 카본</a></li>
+                            <li><a href="test_layout.html?page=tekla-graphite" data-page="tekla-graphite">테클라 스트럭쳐 그라파이트</a></li>
+                            <li><a href="test_layout.html?page=tekla-diamond" data-page="tekla-diamond">테클라 스트럭쳐 다이아몬드</a></li>
                         </ul>
                     </li>
                     <li class="menu-item">
@@ -211,7 +214,7 @@
             <div class="left_content">
                 <div class="img_wrap">
                    <!-- 미리보기용 상품 대표 이미지 (실제 사이트에서는 스크립트로 채워짐) — 스케치업/썸네일/pro_thumb.jpg -->
-                   <div class="preview-ph"><img src="../썸네일/pro_thumb.jpg" alt="SketchUp Pro" width="1834" height="1094"></div>
+                   <div class="preview-ph"><img src="스케치업/썸네일/pro_thumb.jpg" alt="SketchUp Pro" width="1834" height="1094"></div>
                 </div>
                 <div class="tab_wrapper">
                     <a class="active" href="#process">제품 정보</a>
@@ -882,6 +885,9 @@
     window.addEventListener('message', function onMsg(e) {
       if (e.source !== frame.contentWindow || !e.data || e.data.type !== type) return;
       window.removeEventListener('message', onMsg);
+      if (e.data.css) {  // page-only <style> rules that sit outside the block (Tekla pages)
+        var st = document.createElement('style'); st.textContent = e.data.css; document.head.appendChild(st);
+      }
       var tpl = document.createElement('template');
       tpl.innerHTML = e.data.html;
       var block = tpl.content.firstElementChild;
@@ -938,17 +944,32 @@
       if (v) rest.push(v);
       location.replace(location.pathname + (rest.length ? '?' + rest.join('&') : '') + location.hash);
     });
-  load('promo/index.html', 'promo/', 'promo-block', 'promo-slot');
   // detail pages being built: ?page=<key> loads <dir>index.html (default: pro). Add a product here when its page exists.
+  var SKETCHUP = '스케치업/상세페이지_HTML/', TEKLA = '테클라/상세페이지_html/';  // this page sits in 빌딩스토어/, above both
   var PAGES = {
-    'pro':      { dir: 'pro/',      name: 'SketchUp Pro',      thumb: '../썸네일/pro_thumb.jpg' },
-    'pro-scan': { dir: 'pro scan/', name: 'SketchUp Pro Scan', thumb: '../썸네일/proScan_thumb.jpg' },
-    'pro-advanced': { dir: 'pro advanced/', name: 'SketchUp Pro Advanced', thumb: '../썸네일/proAdvanced _thumb.jpg' },
-    'studio':   { dir: 'studio/',   name: 'SketchUp Studio',   thumb: '../썸네일/studio_thumb.jpg' },
-    'pro-civil-contractor': { dir: 'pro civil Contractor/', name: 'SketchUp Pro Civil Contractor', thumb: '../썸네일/proCivilContractor_thumb.jpg' }
+    'pro':      { dir: SKETCHUP + 'pro/',      name: 'SketchUp Pro',      thumb: '스케치업/썸네일/pro_thumb.jpg' },
+    'pro-scan': { dir: SKETCHUP + 'pro scan/', name: 'SketchUp Pro Scan', thumb: '스케치업/썸네일/proScan_thumb.jpg' },
+    'pro-advanced': { dir: SKETCHUP + 'pro advanced/', name: 'SketchUp Pro Advanced', thumb: '스케치업/썸네일/proAdvanced _thumb.jpg' },
+    'studio':   { dir: SKETCHUP + 'studio/',   name: 'SketchUp Studio',   thumb: '스케치업/썸네일/studio_thumb.jpg' },
+    'pro-civil-contractor': { dir: SKETCHUP + 'pro civil Contractor/', name: 'SketchUp Pro Civil Contractor', thumb: '스케치업/썸네일/proCivilContractor_thumb.jpg' },
+    // Tekla pages live in 테클라/상세페이지_html (same relative layout locally and on GitHub Pages).
+    // css: their shared stylesheet; promo: false = no SketchUp promotion banner above them
+    'tekla-carbon':   { dir: TEKLA + 'Carbon/',   name: 'Tekla Structures Carbon',   thumb: '테클라/썸네일/carbon_thumb.jpg',   css: TEKLA + 'common/tekla.css', promo: false },
+    'tekla-graphite': { dir: TEKLA + 'Graphite/', name: 'Tekla Structures Graphite', thumb: '테클라/썸네일/graphite_thumb.jpg', css: TEKLA + 'common/tekla.css', promo: false },
+    'tekla-diamond':  { dir: TEKLA + 'Diamond/',  name: 'Tekla Structures Diamond',  thumb: '테클라/썸네일/diamond_thumb.jpg',  css: TEKLA + 'common/tekla.css', promo: false }
   };
   var m = /[?&]page=([\w-]+)/.exec(location.search), key = m && PAGES[m[1]] ? m[1] : 'pro', page = PAGES[key];
-  // header: only the SketchUp menu works; its items open the matching detail page here (keeping the banner mode)
+  if (page.promo === false) {
+    var ps = document.getElementById('promo-slot'), pd = document.getElementById('pv-promo');
+    if (ps) ps.remove();
+    if (pd) pd.remove();
+  } else {
+    load(SKETCHUP + 'promo/index.html', SKETCHUP + 'promo/', 'promo-block', 'promo-slot');
+  }
+  if (page.css) {  // the page's shared stylesheet (SketchUp's is linked in <head> already)
+    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = page.css; document.head.appendChild(link);
+  }
+  // header: only the SketchUp and Tekla menus work; its items open the matching detail page here (keeping the banner mode)
   var keep = location.search.replace(/^\?/, '').split('&').filter(function (p) { return /^promo-(at|show)=/.test(p); });
   [].forEach.call(document.querySelectorAll('.gnb-menu > .menu-item:not(.pv-live)'), function (li) { li.classList.add('pv-off'); });
   [].forEach.call(document.querySelectorAll('.sec-header a'), function (a) {
@@ -962,7 +983,7 @@
   });
   // detail page: one option per entry in PAGES
   dropdown(document.getElementById('pv-page'),
-    Object.keys(PAGES).map(function (k) { return { value: k, label: PAGES[k].name.replace(/^SketchUp /, '') }; }), key,
+    Object.keys(PAGES).map(function (k) { return { value: k, label: PAGES[k].name.replace(/^SketchUp /, '').replace(/^Tekla Structures /, 'Tekla ') }; }), key,
     function (v) {
       var rest = location.search.replace(/^\?/, '').split('&').filter(function (p) { return p && !/^page=/.test(p); });
       rest.unshift('page=' + v);

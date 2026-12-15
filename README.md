@@ -4,4 +4,4 @@
 
 - 테스트 주소: https://meva04.github.io/buildingstore-detail-pages/ 원본은 구글 드라이브 `01_GEO_기획본부_BX팀/웹사이트/빌딩스토어` 폴더이고, 이 저장소는 그 폴더를 복사해 올린 것이다.
 
-- 사이트 레이아웃 미리보기: `스케치업/상세페이지_HTML/test_layout.html`
+- 사이트 레이아웃 미리보기: `test_layout.html` (루트, 스케치업·테클라 공용 — `?page=pro`, `?page=tekla-carbon` …)
