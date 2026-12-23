@@ -242,6 +242,8 @@
   /* rows of three cards (Pro Advanced, Studio): the cards share the row; between 765–999px the icon goes above the text */
   /* two cards in a row (card + card): equal widths = the wider card's width (grid 1fr tracks in a content-sized row) */
   .sketchup_detail_container .formula-row:not(.is-3) { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .sketchup_detail_container .formula-row.is-2 { width: min(100%, 676px); }  /* two rows of two (Advanced, Studio): same card width in both rows */
+  .sketchup_detail_container .formula-row.is-2 .formula-card { min-width: 0; justify-content: flex-start; }
   .sketchup_detail_container .formula-row.is-3 { align-self: stretch; }
   .sketchup_detail_container .formula-row.is-3 .formula-card { flex: 1 1 0; min-width: 0; padding: 20px 16px; }
   @container sketchup (min-width: 765px) and (max-width: 999px) {
